@@ -3,6 +3,10 @@ import tempfile
 import eye_control as E
 from eye_control import *
 E.beep=lambda:None
+# Never touch the real PC: no window is closed and no program is opened.
+def fake_close(mouse): mouse.log.append(('close window',)); return 'closed'
+E.close_window=fake_close
+E.os.startfile=lambda name: None
 rng=np.random.default_rng(1); W,H=1920,1080
 class Clock:
     t=100.
@@ -98,7 +102,7 @@ p.L=p.R=.85; go(1.8); p.L=p.R=.08; go(.2); assert app.ctrl.paused; m.log.clear()
 wink(.4); v.q+=['close']; go(.2); assert m.log==[],m.log
 v.q+=['resume']; go(.5); assert not app.ctrl.paused
 def says(c): m.log.clear(); v.q.append(c); go(.1); return list(m.log)
-assert says('close')==[('keys','alt','f4')]
+assert says('close')==[('close window',)]
 assert says('double click')[0][2]==2
 assert says('hold')==[('drag',True)] and says('drop')==[('drag',False)]
 says('scroll down'); go(1); assert set(m.log)=={('scroll',-1)}; says('stop'); m.log.clear(); go(1); assert m.log==[]
