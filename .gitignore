@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+# downloaded on first run
+face_landmarker.task
+*.part
+# personal calibration
+eye_profile.json
